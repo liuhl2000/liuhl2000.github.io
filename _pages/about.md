@@ -23,15 +23,15 @@ I am interested in developing principled and practical algorithms for **Reinforc
 
 Currently, I am an intern at [Bytedance Seed](https://seed.bytedance.com/en/) in San Jose, where I work on agentic RL across environment development and algorithm design. Previously, I interned at [Tencent Hunyuan](https://hy.tencent.ai/) (formerly Tencent AI Lab) in Seattle. I also have long-term research collaborations with [Google Research](https://research.google/).
 
-<section class="my-4" aria-labelledby="research-blog-title">
+<section style="margin: 1.5rem 0" aria-labelledby="research-blog-title">
   <h2 id="research-blog-title">Research Blog</h2>
-  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-baseline mb-2">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.5rem">
     <a
-      class="font-weight-bold mr-sm-3"
+      style="font-weight: 700"
       href="https://app.notion.com/p/Beyond-Score-Centering-Reducing-More-Train-Inference-Mismatch-with-Inference-Features-428499cd97e1805c9bfcc29bad9c06f6?source=copy_link"
       >Beyond Score Centering: More Accurate Policy Gradients with Inference Features</a
     >
-    <time class="text-nowrap font-italic" datetime="2026-11">11/2026</time>
+    <time style="white-space: nowrap; font-style: italic" datetime="2026-11">11/2026</time>
   </div>
   <p>
     We introduce Feature-SC, an extension of Score Centering (SC) for LLM RL that corrects LM head gradients using inference-time hidden representations.
