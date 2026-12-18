@@ -1,24 +1,17 @@
 ---
 ---
-{% assign venue_abbr = entry.abbr %}
 {% assign venue_name = entry.journal %}
-{% assign publication_year = entry.year %}
 {% if entry.category == 'workshop' and page.url == '/publications/' %}
-  {% assign venue_name = venue_name | remove: publication_year | strip %}
-{% endif %}
-{% if page.selected_papers and entry.selected_preprint_year %}
-  {% assign venue_abbr = 'Preprint' %}
-  {% assign venue_name = '' %}
-  {% assign publication_year = entry.selected_preprint_year %}
+  {% assign venue_name = venue_name | remove: entry.year | strip %}
 {% endif %}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
-      {%- if venue_abbr -%}
-        {%- if site.data.venues[venue_abbr] -%}
+      {%- if entry.abbr -%}
+        {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
-          {% if site.data.venues[venue_abbr].color != blank %}
-            {% assign venue_style = site.data.venues[venue_abbr].color | prepend: 'style="background-color:' | append: '"' %}
+          {% if site.data.venues[entry.abbr].color != blank %}
+            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
           <abbr
             class="badge rounded w-100"
@@ -26,14 +19,14 @@
               {{ venue_style }}
             {% endif -%}
           >
-            {% if site.data.venues[venue_abbr].url %}
-              <a href="{{ site.data.venues[venue_abbr].url }}">{{ venue_abbr }}</a>
+            {% if site.data.venues[entry.abbr].url %}
+              <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
             {% else %}
-              <div>{{- venue_abbr -}}</div>
+              <div>{{- entry.abbr -}}</div>
             {% endif %}
           </abbr>
         {% else %}
-          <abbr class="badge rounded w-100">{{ venue_abbr }}</abbr>
+          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
       {% if entry.preview %}
@@ -172,8 +165,8 @@
       {% capture entrymonth %}{{ " " }}{{ entry.month | capitalize }}{% endcapture %}
     {% endif %}
     {% assign entryyear = '' %}
-    {% if publication_year %}
-      {% capture entryyear %}{{ " " }}{{ publication_year }}{% endcapture %}
+    {% if entry.year %}
+      {% capture entryyear %}{{ " " }}{{ entry.year }}{% endcapture %}
     {% endif %}
     {% if entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
